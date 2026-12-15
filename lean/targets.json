@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-035538-2C94-SunHouPrimitiveCyclicSumsOnPrimeHalfIntervals",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "10715d551c2b062cdd335d8beaf7e3e791217fcbf6d2b959952dec46fc6452db",
+      "source": {
+        "revision": "2d8a0e32d4180c5432ec90414138b1d24d44bb5b",
+        "path": "README.md",
+        "sha256": "09859461e9d601264863f2222dadc13046564bae181e1e1b87ce86b6302c66a8",
+        "authors": [
+          "Zhi-Wei Sun",
+          "Qing-Hu Hou"
+        ],
+        "locator": "Conjecture 3.5(ii), printed and PDF page 10, common odd-prime assumption and adjacent-sum assertion with threshold nineteen, dated 7 September 2013",
+        "prior_credit": "Sun and Hou posed the conjecture. Remark 3.5(a) reports a bounded check for part (ii) for primes below 545, restricted here to the adjacent-sum clause."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove that for every such prime there exists a circular permutation $(i_1,\\ldots,i_n)$ of $1,\\ldots,n$ such that every sum $i_1+i_2,\\ldots,i_{n-1}+i_n,i_n+i_1$ is a primitive root modulo $p$.",
+          "title": "Sun–Hou Conjecture 3.5(ii) on primitive cyclic sums in the lower half of the nonzero residues",
+          "value": "A formal statement fixes the prescribed interval and requires a primitive-root sum on every edge, including the closing edge."
+        },
+        "zh": {
+          "statement": "证明或反驳：对每个这样的奇素数，都存在 $1,\\ldots,n$ 的循环排列 $(i_1,\\ldots,i_n)$，使 $i_1+i_2,\\ldots,i_{n-1}+i_n,i_n+i_1$ 都是模 $p$ 的原根。",
+          "title": "孙智伟与侯庆虎关于奇素数半区间循环邻和为原根的猜想 3.5(ii)",
+          "value": "形式化目标固定排列的整数区间，并要求每个邻和都是模素数的原根，包括末项与首项的和。"
+        }
+      }
+    }
+  }
 }
