@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p=2n+1>19$ be an odd prime.",
+      "id": "odd-prime-domain",
+      "lean_fragment": "∀ p n : ℕ, Nat.Prime p → p = 2 * n + 1 → 19 < p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$p=2n+1>19$",
+      "id": "strict-sum-threshold",
+      "lean_fragment": "19 < p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exists a circular permutation $(i_1,\\ldots,i_n)$",
+      "id": "permutation-witness",
+      "lean_fragment": "∃ a : Fin n ≃ Fin n,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "of $1,\\ldots,n$",
+      "id": "half-interval-labels",
+      "lean_fragment": "let label : Fin n → ZMod p := fun j => ((j.val + 1 : ℕ) : ZMod p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every sum $i_1+i_2,\\ldots,i_{n-1}+i_n,i_n+i_1$",
+      "id": "all-adjacent-sums",
+      "lean_fragment": "∀ i : Fin n,\n        let label : Fin n → ZMod p := fun j => ((j.val + 1 : ℕ) : ZMod p)\n        IsPrimitiveRoot (label (a i) + label (a (finRotate n i))) (p - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$i_1+i_2,\\ldots,i_{n-1}+i_n,i_n+i_1$",
+      "id": "closing-edge",
+      "lean_fragment": "label (a i) + label (a (finRotate n i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is a primitive root modulo $p$",
+      "id": "primitive-root-order",
+      "lean_fragment": "IsPrimitiveRoot (label (a i) + label (a (finRotate n i))) (p - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2d8a0e32d4180c5432ec90414138b1d24d44bb5b",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition specifies the allowed primes, the interval to be permuted, and the primitive-root requirement at every neighboring pair, including the last and first entries.",
+      "credit": "Zhi-Wei Sun and Qing-Hu Hou posed the adjacent-sum conjecture on September seventh, two thousand thirteen. Sun’s paper credits both proposers and reports a check for primes below five hundred forty-five in the accompanying remark.",
+      "motivation": "Sun and Hou ask whether the integers in the lower half of the nonzero residues modulo each prime above nineteen can be arranged in a circle so that every pair of neighboring entries sums to a primitive root.",
+      "statement": "Prove or disprove that for every such prime there exists a circular permutation $(i_1,\\ldots,i_n)$ of $1,\\ldots,n$ such that every sum $i_1+i_2,\\ldots,i_{n-1}+i_n,i_n+i_1$ is a primitive root modulo $p$.",
+      "title": "Sun–Hou Conjecture 3.5(ii) on primitive cyclic sums in the lower half of the nonzero residues"
+    },
+    "zh": {
+      "contribution": "冻结命题明确了适用的素数、参与排列的整数区间及每一对相邻项的原根条件，其中包括末项与首项。",
+      "credit": "孙智伟与侯庆虎于二〇一三年九月七日共同提出邻和猜想。孙智伟在论文中注明两人的共同归属，随后的评注报告了小于五百四十五的素数范围内的核验。",
+      "motivation": "孙智伟和侯庆虎问，对每个大于十九的素数，能否把非零剩余类下半区间的整数排成一圈，使任意相邻两项的和都是模该素数的原根。",
+      "statement": "证明或反驳：对每个这样的奇素数，都存在 $1,\\ldots,n$ 的循环排列 $(i_1,\\ldots,i_n)$，使 $i_1+i_2,\\ldots,i_{n-1}+i_n,i_n+i_1$ 都是模 $p$ 的原根。",
+      "title": "孙智伟与侯庆虎关于奇素数半区间循环邻和为原根的猜想 3.5(ii)"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-035538-2C94-SunHouPrimitiveCyclicSumsOnPrimeHalfIntervals",
+  "review_scope": {
+    "boundary_cases": "p=19 不触发邻和，最小有效素数是 p=23，此时 n=11。p=13 为差分的严格下界，q=7 为全域和的严格下界。评注的 545 为计算报告上界。有效长度下，最后位置回到首位置且每项整数和介于 3 与 p−2。",
+    "correspondence": {
+      "conclusion": "对每个合格的 p 存在一个可依赖 p 的排列，使每个邻和及首尾之和的模 p 剩余类均为原根。边值可重复，首末标签自由取于规定集合。",
+      "correspondence": "README 第 1、5、9、13 行的标题、题面、来源与假设对应管理主记录及英文翻译。管理中文也保留同一量词、边集与阈值。Target 第 4–8 行依次给出素数参数及阈值、一个有限双射、逐下标检查、加一标签和模域原根谓词。",
+      "definitions": "循环排列把指定的 n 个整数各用一次。相邻位置按排列顺序取，最后一项后接第一项。模素数 p 的原根是非零乘法群的生成元，等价于乘法阶为 p−1。",
+      "hypotheses": "p,n 取自然数，p 为素数、p=2n+1 且 p>19。由等式获得奇性，n 由 p 唯一确定。",
+      "reviewer": "site-review-YMYgnsz-RcP1GitTW3GRoGrFLDJ4At_c85Qp9I-Q0NM",
+      "scope": "冻结范围为猜想 3.5(ii) 的邻和断言。完整原文另有猜想 3.5(i) 的全域邻和与猜想 3.5(ii) 的有向邻差。评注的计算上界与全域实例用于来源说明。 https://arxiv.org/pdf/1309.1679v9#page=10 https://arxiv.org/pdf/1309.1679v9#page=11",
+      "source_statement": "孙智伟《Some new problems in additive combinatorics》arXiv:1309.1679v9 第 3 节，PDF 及印刷第 10 页，猜想 3.5(ii) 的共同奇素数假设与第一条断言。将原文断行和公式间距归一后为 “Let p = 2n + 1 be an odd prime. If p > 19, then there is a circular permutation (i₁, …, iₙ) of 1, …, n such that all the n adjacent sums i₁ + i₂, i₂ + i₃, …, iₙ₋₁ + iₙ, iₙ + i₁ are primitive roots modulo p.” 题头注明与 Qing-Hu Hou 合作，第二部分题注日期为 2013 年 9 月 7 日。 https://arxiv.org/pdf/1309.1679v9#page=10"
+    },
+    "dependencies": "Mathlib 的 Nat.Prime、自然数算术、Fin、Equiv、finRotate、ZMod 与 IsPrimitiveRoot 表达闭合的 Prop。对应论证用到有限编码加一、模剩余类保持加法及素域单位群的阶。",
+    "domains": "参数在 ℕ，位置与编码值在 Fin n，实际纸面顶点为整数 1,…,n。label 将这些整数嵌入 ZMod p。由 Nat.Prime p，非零类形成阶 p−1 的乘法群。",
+    "nonvacuity": "p=23 时，排列 (1,4,3,2,5,6,8,7,10,11,9) 的边值为 (5,7,5,7,11,14,15,17,21,20,10)。每项的平方不等于 1，11 次幂为 −1，满足模 23 的阶 22。",
+    "preparer": "site-publication-2d8a0e32d4180c5432ec90414138b1d24d44bb5b",
+    "reviewer": "site-review-YMYgnsz-RcP1GitTW3GRoGrFLDJ4At_c85Qp9I-Q0NM",
+    "source_sha256": "09859461e9d601264863f2222dadc13046564bae181e1e1b87ce86b6302c66a8",
+    "target_digest": "10715d551c2b062cdd335d8beaf7e3e791217fcbf6d2b959952dec46fc6452db"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun",
+      "Qing-Hu Hou"
+    ],
+    "locator": "Conjecture 3.5(ii), printed and PDF page 10, common odd-prime assumption and adjacent-sum assertion with threshold nineteen, dated 7 September 2013",
+    "path": "README.md",
+    "prior_credit": "Sun and Hou posed the conjecture. Remark 3.5(a) reports a bounded check for part (ii) for primes below 545, restricted here to the adjacent-sum clause.",
+    "revision": "2d8a0e32d4180c5432ec90414138b1d24d44bb5b",
+    "sha256": "09859461e9d601264863f2222dadc13046564bae181e1e1b87ce86b6302c66a8"
+  },
+  "source_digest": "09859461e9d601264863f2222dadc13046564bae181e1e1b87ce86b6302c66a8",
+  "sources": {
+    "README.md": {
+      "sha256": "09859461e9d601264863f2222dadc13046564bae181e1e1b87ce86b6302c66a8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ p n : ℕ, Nat.Prime p → p = 2 * n + 1 → 19 < p →\n    ∃ a : Fin n ≃ Fin n,\n      ∀ i : Fin n,\n        let label : Fin n → ZMod p := fun j => ((j.val + 1 : ℕ) : ZMod p)\n        IsPrimitiveRoot (label (a i) + label (a (finRotate n i))) (p - 1)\n",
+    "state": "preparing",
+    "target_digest": "10715d551c2b062cdd335d8beaf7e3e791217fcbf6d2b959952dec46fc6452db"
+  },
+  "target_id": "proposition"
+}

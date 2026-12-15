@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "p=0,1 失去素性。p=2 虽为素数，却无法写成 2n+1，且未越过阈值。p=21、n=10 满足等式与阈值，却因 21=3·7 被排除。p=23 时只有 n=11 触发后件。",
+      "clause": "odd-prime-domain",
+      "conclusion": "对任意允许的 p 和其唯一半长 n，产生一个完整循环邻和见证的存在义务。给定原文参数可构造相同的 Lean 参数。反方向由三项前件恢复原文的奇素数及其半长。",
+      "definitions": "Nat.Prime p 对应正素数。等式 p=2n+1 表示奇性并确定 n。原文的 p 是正素数，满足阈值的半长为正整数，因此二者都能在 ℕ 中表示。",
+      "dependencies": "自然数的素性、乘加、等式和严格序表达允许参数。由 2n+1 在自然数上的严格单调性得 n 唯一。ZMod 对任意自然模数可书写，其域语义在此由 Nat.Prime p 保证。",
+      "hypotheses": "进入后件须同时有 p 为素数、p=2n+1 及 p>19。p 为素数使 ZMod p 在数学上是 p 阶素域。等式锁定排列长度，阈值给出 n≥11。",
+      "nonvacuity": "p=23、n=11 满足全部前件。p=29、n=14 也满足，说明量词覆盖不止一个模数。p=23 的显式循环在下文给出。",
+      "quantifiers": "外层对 p,n ∈ ℕ 全称量化，依次引入 Nat.Prime p、p=2n+1、19<p，随后才要求排列见证。每个允许的素数 p 唯一确定 n=(p−1)/2，故对合格的 (p,n) 全称量化与逐个奇素数取其半区间等价。",
+      "scope_and_credit": "README 第 13 行及 Target 第 4 行保存孙智伟与侯庆虎猜想 3.5(ii) 的共同奇素数条件，并把本席绑定到其中的邻和阈值。原文的任意有限域分支另列在 3.5(i)。 https://arxiv.org/pdf/1309.1679v9#page=10",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p=19、n=9 在共同参数域内，严格不等式在此为假。模 19 的原根为 {2,3,10,13,14,15}。标签 3 与其余标签的和只有 10 是原根，对应唯一邻居 7，因此该点在长度 9 的合格循环中无法有两个不同邻居。p=545=5·109 是合数，p=541 落在报告上界内，p=547 仍触发冻结义务。",
+      "clause": "strict-sum-threshold",
+      "conclusion": "p=23 是第一个触发邻和义务的模数。大于 13 的差分范围是原文另一个量词分支，其范围包含素数 17 和 19。",
+      "definitions": "纸面 p>19 在 ℕ 上正好是 19<p。论文评注的 p<545 是报告计算覆盖范围，单列为来源证据。",
+      "dependencies": "本条依赖外层素性与 p=2n+1，以及自然数严格序。边界的度数检验使用 p=19 的单位群阶 18，其素因子为 2 与 3。",
+      "hypotheses": "阈值作用于素数 p。结合 p=2n+1 得 n>9，结合素性排除 21 后得 p≥23、n≥11。存在义务沿无上界的允许素数范围延伸。",
+      "nonvacuity": "p=23、n=11 的循环 (1,4,3,2,5,6,8,7,10,11,9) 满足全部边条件。p=19 的度数障碍也独立核实了把原文的严格边界改成 p≥19 会改变邻和命题。",
+      "quantifiers": "对每个满足素性与半长等式的 (p,n)，仅在 19<p 时要求内层 ∃ a。条件限制所有边所在的同一个模数。",
+      "scope_and_credit": "README 第 13 行及 Target 第 4 行一致采用孙智伟与侯庆虎邻和断言的 19。原文的 13 归于有向差分断言，评注 3.5(a) 中的 545 归于作者报告的有界核验。 https://arxiv.org/pdf/1309.1679v9#page=10",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "有效参数下 Fin n 至少有 11 个位置。零长度和单点排列均无法进入后件。循环可从任意标签书写，因此表示中位置 0 对应纸面首项，首项取值无需为 1。",
+      "clause": "permutation-witness",
+      "conclusion": "存在一条使用指定整数各恰一次的排列，且其所有循环边同时合格。双射保证顶点互异。相同的原根可以出现在不同边上。",
+      "definitions": "Fin n 含有值 0 至 n−1 的下标。Equiv 提供双射 a，a(i) 经加一转为该位置的纸面标签。每个纸面排列给出唯一的对应双射，将其第 t 项 c_t 送回值 c_t−1。反向按位置取 a(i).val+1 即恢复一个排列。",
+      "dependencies": "双向重建使用 Fin.val 的范围、加一与减一对指定区间互逆，以及 Equiv 的单射和满射性质。闭合由后续的 finRotate n 决定。",
+      "hypotheses": "参数前件给出 n≥11，标签 1 至 n 全部可用。循环的起终标签可由见证自由选择，纸面首项及末项的限制来自闭合边。",
+      "nonvacuity": "p=23 时，循环 (1,4,3,2,5,6,8,7,10,11,9) 将各值减 1 形成双射。它的循环移位 (4,3,2,5,6,8,7,10,11,9,1) 也是见证，首项为 4，末项为 1。",
+      "quantifiers": "先固定满足三个前件的 p,n，再存在一个双射 a。所有位置 i 的邻和检查都在同一 ∃ a 内，因此整条循环共用一个见证。见证允许依赖模数，可以有多个，也可循环移位。",
+      "scope_and_credit": "README 第 5 行与 Target 第 5 行对应两位提出者的内层存在断言。原文的和分支与差分分支分别要求自己的循环见证。 https://arxiv.org/pdf/1309.1679v9#page=10",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p=23、n=11 时，标签端点 1 与 11 都出现，0 和 12 超出区间。二次剩余的集合有同样的基数，但其成员可不同，例如 12≡9² mod 23 而 12 不属于该半区间。",
+      "clause": "half-interval-labels",
+      "conclusion": "原文指定的顶点集合与 Lean 的 label 像相同。先加一再嵌入将 Fin n 的 0 号值映为标签 1，将最大值 n−1 映为标签 n。",
+      "definitions": "j.val ∈ {0,…,n−1}，自然数加一给 {1,…,n}，再强制转换进 ZMod p。因 n<p，这些整数的模 p 像互异且非零，正好是最小正代表元在非零剩余类下半段的元素。",
+      "dependencies": "自然数值嵌入 ZMod 后与整数模 p 剩余类相容。两标签差的绝对值小于 p，故同余蕴含相等。与 Equiv 合用时保留恰一次遍历。",
+      "hypotheses": "p=2n+1 且 n≥11 给出 1≤j.val+1≤n<p。模数 p 的素性给出 ZMod p 的素域解释。",
+      "nonvacuity": "p=23 的显式循环含全部 11 个标签各一次。标签 1 与 11 分别来自值 0 与 10，它们都是模 23 的非零类。",
+      "quantifiers": "给定 p,n 和排列 a，label 定义在每个 j ∈ Fin n 上。对每个位置 i，label(a(i)) 给出其唯一标签。由于 a 满射，每个区间标签都出现。",
+      "scope_and_credit": "README 第 5 行和 Target 第 7 行保存猜想 3.5(ii) 的明确整数区间。论文的猜想 3.6 采用非零平方元作顶点，猜想 3.5(i) 采用有限域全体元素。 https://arxiv.org/pdf/1309.1679v9#page=10 https://arxiv.org/pdf/1309.1679v9#page=11",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "首条普通边是 c_1+c_2，最后一条普通边是 c_{n−1}+c_n，闭合边另由最后位置贡献。有效边的整数和介于 3 与 2n−1=p−2，因为两端标签不同。",
+      "clause": "all-adjacent-sums",
+      "conclusion": "n 个循环邻和都具有乘法阶 p−1。结论仅逐边检查该性质，重复和与重复原根值均可出现。",
+      "definitions": "普通邻边是当前位置的标签加上下一位置的标签，计算于 ZMod p。对整数标签先求和后取模与在 ZMod p 内相加给同一剩余类。省略号包含所有中间邻边。",
+      "dependencies": "使用 ZMod p 的加法与自然数到模环的加法相容性。finRotate n 提供 successor，Fin 上的全称量词让每个位置贡献恰一项。",
+      "hypotheses": "a 是双射，finRotate n 旋转一个位置，且 n≥11 确保相邻位置不同。每条边使用同一模数 p。",
+      "nonvacuity": "当 p=23 时，循环 (1,4,3,2,5,6,8,7,10,11,9) 的边值依次为 (5,7,5,7,11,14,15,17,21,20,10)。5 与 7 各出现两次，逐边仍满足原根条件。",
+      "quantifiers": "固定存在式选出的同一个 a，∀ i : Fin n 要求逐边成立。若将位置从纸面的 t∈{1,…,n} 改为 i.val=t−1，t<n 时取标签 c_t 和 c_{t+1}，t=n 时取 c_n 和 c_1。",
+      "scope_and_credit": "README 第 5 行与 Target 第 6–8 行保存两位提出者要求的全部邻和。原文下一句采用前项减后项，是单独的差分要求。 https://arxiv.org/pdf/1309.1679v9#page=10",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "以值 0 表示纸面第一位置，以值 n−1 表示纸面末位置。n=0 时 Fin n 是空类型，n=1 时旋转会回到同一位置，这两种长度均被前件排除。",
+      "clause": "closing-edge",
+      "conclusion": "自然线性列的 n−1 个内部邻和与一个首尾闭合和共同受原根条件约束。首尾在循环中相邻，纸面可以任选这一循环的起点。",
+      "definitions": "finRotate n 在 Fin n 上将非末位置送到下一位置，并将值 n−1 送到值 0。因此最后位置的表达式为 label(a(last))+label(a(first))，即纸面 i_n+i_1。",
+      "dependencies": "依赖 finRotate n 对末位置到零位置的回绕、∀ i 包含末位置，以及 IsPrimitiveRoot 应用于同一个循环邻和表达式。不会给排列另加指定首值或末值的等式。",
+      "hypotheses": "从 p≥23 得 n≥11，首末位置均存在且不同。a 的单射性保证它们的标签也不同。",
+      "nonvacuity": "p=23 的见证末项 9 与首项 1 之和为 10，且 10¹¹≡22、10²≡8 (mod 23)，故其阶为 22。另一排列 (1,4,3,2,5,6,8,7,10,9,11) 的内部边值为 (5,7,5,7,11,14,15,17,19,20)，每项为原根，但闭合和为 12，且 12¹¹≡1 (mod 23)。闭合测试能排除这条路径。",
+      "quantifiers": "对同一个 a 检查包括 i.val=n−1 在内的所有 i。最后位置的检验和每一普通位置的检验具有相同的全称约束。",
+      "scope_and_credit": "README 第 5 行末项 i_n+i_1 与 Target 第 8 行的回绕共同保存原文的闭合条件。原文差分在闭合处使用 i_n−i_1，原文全域分支在闭合处使用 a_q+a_1。 https://arxiv.org/pdf/1309.1679v9#page=10",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "r=0 无法满足 r^(p−1)=1。r=1 虽满足该式，但因 p−1∤1 而无法成为原根。p=23 时 r=12 非零但 12¹¹≡1，阶小于 22。",
+      "clause": "primitive-root-order",
+      "conclusion": "Lean 对每个边值采用与纸面相同的原根谓词。仅有 r^(p−1)=1 只能保证 r 非零，精确阶条件进一步要求它生成全部非零元素。",
+      "definitions": "由 m>0，上述两条等价于 r 的乘法阶恰为 m。r^m=1 保证 r 为单位，有限素域的非零乘法群恰有 p−1 个元素。阶为 p−1 的元素生成该群，反向生成元也有该阶。",
+      "dependencies": "使用 Mathlib 的 IsPrimitiveRoot、ZMod p 乘幂与自然数 p−1，以及有限素域单位群的基数和阶的整除性质。F_q 中对应的群阶为 q−1，只有素数阶时可用 ZMod q 作为该域。",
+      "hypotheses": "Nat.Prime p 与 p>19 保证 ZMod p 是素域、1≠0，且 p−1≥22。减一在有效参数上给出准确的单位群阶。",
+      "nonvacuity": "在 p=23 的完整见证中，所用不同边值按升序为 (5,7,10,11,14,15,17,20,21)。这些元素的 11 次幂均为 22，对应平方依次为 (2,3,8,6,12,18,13,9,4)。由费马小定理和 22=2·11，阶均为 22。",
+      "quantifiers": "对选定循环的每个位置，令 r 为对应边的剩余类，m=p−1。IsPrimitiveRoot r m 要求 r^m=1，并要求任意 k ∈ ℕ 若 r^k=1 则 m∣k。",
+      "scope_and_credit": "README 第 5 行与 Target 第 8 行均取两位提出者所说的模素数原根。定理 1.5 的非零平方元结论具有不同的边值条件。 https://arxiv.org/pdf/1309.1679v9#page=10 https://arxiv.org/pdf/1309.1679v9#page=3",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "86eb6f6b2ce852d06a62dc1c489b6fe2c602bde0febd451729a9b0b4265aaa5d",
+  "repository": "lean4human/L4H-20261215-035538-2C94-SunHouPrimitiveCyclicSumsOnPrimeHalfIntervals",
+  "reviewer_operation": "site-review-YMYgnsz-RcP1GitTW3GRoGrFLDJ4At_c85Qp9I-Q0NM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定 PDF 现场提取的首页确认作者 Zhi-Wei Sun、题名 Some new problems in additive combinatorics、期刊 Nanjing Univ. J. Math. Biquarterly 36 (2019), no. 2, 134–155 及 arXiv:1309.1679v9 的 2020 年 3 月 2 日版次日期。PDF 共 19 页，SHA-256 为 585d2be6067c015021ceb741710b1cbb1ad46d1c71eeef33455c96e81aaba417，与 identity.json、实现回执一致。固定文本 SHA-256 为 9d21f9eb5a67841b9d157ef5b3dcaea87b34fac9e3a4125d3eb94cefe20a3d9a。PDF 和印刷第 10 页及固定文本第 418–428 行均给出题号和三条存在断言。题头明列 joint with Qing-Hu Hou。第一部分题注日期为 2013-09-05，第二部分为 2013-09-07。 https://arxiv.org/pdf/1309.1679v9#page=1 https://arxiv.org/pdf/1309.1679v9#page=10\n\n原文第一条是 3.5(i)。对每个有限域 F_q，若 q>7，则存在全域逐一编号 a_1,…,a_q，包括零元，使每个邻和 a_t+a_{t+1} 与闭合和 a_q+a_1 的乘法阶为 q−1。q 是素数幂，阈值排除 q=7，最小适用阶为 8，任意域的量词允许非素数阶。作为边界核验，F_8 可写成 F_2[x]/(x³+x+1)，按常数项为最低位用三位二进制编号。序列 (0,2,4,6,1,3,5,7) 的循环和为 (2,6,2,7,2,6,2,7)，均避开 0、1。乘法群阶为素数 7，故这些值都是原根。同版评注给出的 F_9、F_11 排列各自遍历整个域。F_9 的闭合和为 x+1，属于原文所列的四个原根 ±x±1。F_11 的循环和剩余类依次为 (6,2,8,6,8,2,7,6,2,6,2)，均属于模 11 原根集合 {2,6,7,8}。该分支的全域编号、阈值与闭合边均独立于本席。 https://arxiv.org/pdf/1309.1679v9#page=10 https://arxiv.org/pdf/1309.1679v9#page=11\n\n原文第二条是 3.5(ii) 的邻和断言。纸面先给共同假设 p=2n+1 是奇素数，再在 p>19 下存在 1,…,n 的循环排列 i_1,…,i_n，使全部 i_t+i_{t+1} 以及 i_n+i_1 为模 p 原根。README 第 5、13 行与登记两种语言都保留这两个部分，首项和末项由排列选定。书写为证明或反驳保留同一个闭合命题的两个解答方向。若命题被否定，经典逻辑下须有某个合格模数的每个候选循环都至少有一条失败边。 https://arxiv.org/pdf/1309.1679v9#page=10\n\n原文第三条在 3.5(ii) 共同奇素数假设下对 p>13 另行取一个循环排列。普通边采用 i_t−i_{t+1}，闭合边采用 i_n−i_1，方向是当前项减下一项。差值在模 p 中解释，负整数差也参与，例如 p=17 的循环 (1,4,7,2,5,8,3,6) 产生差值 (14,14,5,14,14,5,14,5)，其中首差 −3≡14、闭合差 6−1=5，二者阶都为 16。p=13 排除在严格阈值外，其原根 {2,6,7,11} 在整数差范围 [−5,5] 内仅由 ±2 实现，无法用这样的边连接奇偶两类。p=19 允许用于差分，原根 15 的负值 4 不是原根，所以固定排列的减法方向会影响逐边检验。整条循环反向可为反方向措辞建立存在见证的互换，原文及差分稿的逐边表达仍是前项减后项。冻结邻和目标只出现加法，既无差分条件也无两支共用一个见证的要求。 https://arxiv.org/pdf/1309.1679v9#page=10\n\n评注 3.5(a) 在第 10 页报告对 q<545 的素数阶检查 (i)，并对 p<545 的素数检查 (ii)，按各分支自身下限理解。冻结登记将该有界报告用于邻和背景，p<545 从未进入 Target 前件。评注跨页给出的 F_9 与 F_11 循环支持 (i)。评注 3.5(b) 的乘法幂编号 g^(t−1) 只枚举非零元，和与差分别各自互异，因相应因子 1+g、1−g 非零，每类边值遍历乘法群，包含阶为 1 的元素。定理 1.5 的顶点和输出均为非零平方元，其结果与本题的半区间顶点和原根输出属于不同陈述。固定原文目录 identity.json 中的已证题为另一个编号下的猜想 3.9，其已证状态属于该题。 https://arxiv.org/pdf/1309.1679v9#page=10 https://arxiv.org/pdf/1309.1679v9#page=11 https://arxiv.org/pdf/1309.1679v9#page=3\n\n新批次 sun-3.5-publication-ii-sums.json/request.json 的 SHA-256 为 ff0dc5d55468fbf160579461c5614cf08cab4fa6b22bd819ee95908980ec4fff。该申请的标题、双语题面、双语假设、双语来源、两条引文、targetRegistration 及 Lean 文本均与 admin-current.json 匹配。新批次的另外两份明确子问稿分别保留全域加法及半区间有向减法。实现回执记录的较早邻和草稿与新申请仅 agentDisclosure 字段有别，其邻和 Target 字节与冻结文件相同。较早回执记录的是草稿阶段，新批次邻和申请有 HTTP 200 回执，两份快照相应的问题身份及内容一致。\n\n管理快照与 registered-context.json 的 body 相同。永久题号为 L4H-20261215-035538-2C94-SunHouPrimitiveCyclicSumsOnPrimeHalfIntervals，登记内部编号为 6b20ba3a2b3d673d08892c94，修订 1。coordinates.json 等于 review-context.json，也等于 review-entry.original.json 去掉 reviewerOperation 后的内容。审核坐标标记 awaiting_review，来源提交 2d8a0e32d4180c5432ec90414138b1d24d44bb5b。管理快照自己的 provisioning／awaiting_target 是登记阶段字段。README 第 1 行标题去除 Markdown 前缀，与第 5、9、13 行分别逐字对应管理主字段和英文翻译。Target.lean 共 315 字节，与管理 leanStatement 的 UTF-8 字节含末尾换行完全相同。重算目标 SHA-256 为 10715d551c2b062cdd335d8beaf7e3e791217fcbf6d2b959952dec46fc6452db，与审核坐标相同。\n\n中文题面中的“对每个这样的奇素数，都存在”保留全称后存在，区间与公式逐项对应英文，中文原根条件明确以同一个 p 为模数。两语言都用同一严格阈值，列入最后一项加第一项。管理中英引文的书名、卷期、书目页码、arXiv 版次、原文所在页及原题日期吻合。书目作者是孙智伟，original-conjecture 角色和 open-question 登记均归给 Zhi-Wei Sun 与 Qing-Hu Hou。origin.year=2013 是原题年份，origin.sourceYear=2020 是固定 arXiv 版次年份，书目另记期刊年份 2019。第二条引文保留评注为普通引用，未给其设证明归功。 https://arxiv.org/pdf/1309.1679v9#page=1 https://arxiv.org/pdf/1309.1679v9#page=10\n\n双向对应可由下标平移逐项完成。给定纸面循环 (c_1,…,c_n)，定义 a 的值为 a(⟨t−1,…⟩).val=c_t−1，对每个 1≤t≤n 生效。纸面排列恰一次遍历 1,…,n 使 a 为双射。反向从 a 取 c_t=a(⟨t−1,…⟩).val+1，得到同一整数集合的排列。finRotate n 让 t<n 的下一项对应 t+1，让 t=n 的下一项对应 1。每个整数邻和取模后等于 Target 中的对应 ZMod 加法。由于 p 为素数，模 p 非零乘法群阶为 p−1，而 IsPrimitiveRoot 恰表达这个阶。对每个允许参数，两种表示逐边互相恢复。该对应依据冻结文本、固定原文及小规模独立模运算。",
+  "source_digest": "09859461e9d601264863f2222dadc13046564bae181e1e1b87ce86b6302c66a8",
+  "target_id": "proposition"
+}
